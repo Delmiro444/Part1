@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fast Eat - Serviços</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(246.66deg, #F68704 16.35%, #F66E13 74.14%);
+      --secondary-blue: #003a8c;
+      --accent-blue: #0f8bf1;
+      --gold: #f7c948;
+      --dark: #111;
+      --light: #fff;
+      --gray: #666;
+      --light-gray: #f8f9fa;
+      --shadow: 0 10px 30px rgba(0,0,0,0.1);
+      --shadow-hover: 0 20px 40px rgba(0,0,0,0.15);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --color-primary: #E6540F;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ========= BOTÃO VOLTAR ========= */
+    .back-btn {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      background: var(--primary-gradient);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 8px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+      transition: var(--transition);
+      font-size: 15px;
+      z-index: 2000;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-btn i {
+      font-size: 16px;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    /* ========= HERO SECTION ========= */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(0,58,140,0.85), rgba(246,135,4,0.85)),
+                  url('bega.jpg') no-repeat center center;
+      background-size: cover;
+      background-attachment: fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--light);
+      padding: 100px 20px 60px;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      margin-bottom: 30px;
+      font-weight: 800;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      margin-bottom: 15px;
+      line-height: 1.8;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+
+    /* ========= CONTAINER DE CARDS ========= */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    /* ========= CARDS ========= */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .card-content {
+      padding: 24px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card h3 {
+      font-size: clamp(18px, 2.5vw, 22px);
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #333;
+    }
+
+    .divider {
+      width: 50px;
+      height: 4px;
+      background: var(--primary-gradient);
+      margin-bottom: 16px;
+      border-radius: 2px;
+    }
+
+    .card p {
+      font-size: clamp(14px, 2vw, 15px);
+      color: #555;
+      line-height: 1.7;
+      flex-grow: 1;
+    }
+
+    /* ========= ÍCONES SOCIAIS ========= */
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 50px 0;
+      flex-wrap: wrap;
+      padding: 0 20px;
+    }
+
+    .social-icons a {
+      width: 50px;
+      height: 50px;
+      border: 2px solid #ddd;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #777;
+      font-size: 20px;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .social-icons a:hover {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+      transform: translateY(-5px) scale(1.1);
+    }
+
+    /* ========= FOOTER ========= */
+    footer {
+      background: var(--light-gray);
+      border-top: 1px solid #ddd;
+      padding: 50px 20px 20px;
+      color: #555;
+      font-size: 14px;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-column h4 {
+      margin-bottom: 15px;
+      color: var(--color-primary);
+      font-size: clamp(16px, 2vw, 18px);
+      font-weight: 700;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-column ul li a {
+      color: #666;
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-block;
+    }
+
+    .footer-column ul li a:hover {
+      color: var(--color-primary);
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+      font-size: 13px;
+      color: #777;
+    }
+
+    /* ========= WHATSAPP FLOAT ========= */
+    .whatsapp-float {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+      z-index: 1000;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.15);
+      box-shadow: 0 6px 25px rgba(37, 211, 102, 0.6);
+    }
+
+    /* ========= MEDIA QUERIES ========= */
+    
+    /* Tablets */
+    @media (max-width: 768px) {
+      .back-btn {
+        padding: 10px 14px;
+        font-size: 14px;
+        top: 10px;
+        left: 10px;
+      }
+
+      .back-btn span {
+        display: none;
+      }
+
+      .hero {
+        min-height: 80vh;
+        padding: 80px 15px 40px;
+        background-attachment: scroll;
+      }
+
+      .hero h1 {
+        margin-bottom: 20px;
+      }
+
+      .hero p {
+        margin-bottom: 12px;
+      }
+
+      .container {
+        padding: 40px 15px;
+        gap: 25px;
+        grid-template-columns: 1fr;
+      }
+
+      .card img {
+        height: 200px;
+      }
+
+      .card-content {
+        padding: 20px;
+      }
+
+      .social-icons {
+        gap: 12px;
+        margin: 40px 0;
+      }
+
+      .social-icons a {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+      }
+
+      .footer-container {
+        gap: 30px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .whatsapp-float {
+        width: 55px;
+        height: 55px;
+        bottom: 20px;
+        right: 20px;
+        font-size: 26px;
+      }
+    }
+
+    /* Smartphones */
+    @media (max-width: 480px) {
+      .back-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .hero {
+        min-height: 70vh;
+        padding: 70px 10px 30px;
+      }
+
+      .container {
+        padding: 30px 10px;
+        gap: 20px;
+      }
+
+      .card img {
+        height: 180px;
+      }
+
+      .card-content {
+        padding: 18px;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        bottom: 15px;
+        right: 15px;
+        font-size: 24px;
+      }
+    }
+
+    /* Telas muito pequenas */
+    @media (max-width: 360px) {
+      .hero {
+        min-height: 60vh;
+        padding: 60px 8px 25px;
+      }
+
+      .container {
+        padding: 25px 8px;
+      }
+
+      .card img {
+        height: 160px;
+      }
+    }
+
+    /* Landscape em mobile */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .hero {
+        min-height: 100vh;
+        padding: 60px 15px 40px;
+      }
+
+      .back-btn {
+        top: 5px;
+        left: 5px;
+        padding: 6px 10px;
+      }
+    }
+
+    /* Tablets grandes e desktops */
+    @media (min-width: 1024px) {
+      .container {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Botão Voltar -->
+  <a href="Home.html" class="back-btn" title="Voltar para o início" aria-label="Voltar para a página inicial">
+    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    <span>Voltar para Home</span>
+  </a>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1>Adere os nossos serviços</h1>
+      <p>Eventos: Prestamos serviços a qualquer tipo de eventos</p>
+      <p>Atendimento: O mais rápido e eficiente possível</p>
+      <p>O cliente só precisa entrar em contacto com a nossa equipa</p>
+    </div>
+  </section>
+  
+  <!-- Container de Cards -->
+  <div class="container">
+    <!-- Card 1 -->
+    <div class="card">
+      <img src="img4.jpg" alt="Hambúrguer Combo">
+      <div class="card-content">
+        <h3>Hambúrguer Combo</h3>
+        <div class="divider"></div>
+        <p>Servimos ao teu evento diversos tipos de hambúrguers no prato, e com olhos a sua preferência.</p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <img src="img5.jpg" alt="Hambúrguer Americano">
+      <div class="card-content">
+        <h3>Hambúrguer Americano</h3>
+        <div class="divider"></div>
+        <p>Servimos o estilo fast food Mac-donald, no prato como de forma tradicional.</p>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <img src="img6.jpg" alt="Sandes Brasileira">
+      <div class="card-content">
+        <h3>Sandes Brasileira</h3>
+        <div class="divider"></div>
+        <p>As melhores sandes que serve com pão de leite e batatas fritas, um sabor inesquecível.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ícones Sociais -->
+  <div class="social-icons">
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h4>Com todos os molhos</h4>
+        <ul>
+          <li><a href="#">A sabor a ketchup</a></li>
+          <li><a href="#">Maionese a morango</a></li>
+          <li><a href="#">Gosto a picanha</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Hambúrguer no prato</h4>
+        <ul>
+          <li><a href="#">Com mix de batatas</a></li>
+          <li><a href="#">Com mix de carnes</a></li>
+          <li><a href="#">Com mix de molhos</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Sobre Nós</h4>
+        <ul>
+          <li><a href="#">Quem Somos</a></li>
+          <li><a href="#">Carreiras</a></li>
+          <li><a href="#">Notícias</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contactos</a></li>
+          <li><a href="#">Área de Cliente</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Fast Eat. Todos os direitos reservados. by real_delmiro444</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float Button -->
+  <a href="https://wa.me/+244932381213" class="whatsapp-float" target="_blank" aria-label="Fale conosco no WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+</body>
+</html>

@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#E6540F" />
+  <title>Fast Eat - Menu Online</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* ========= RESET & VARIÁVEIS ========= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --color-primary: #E6540F;
+      --color-secondary: #1A79CB;
+      --color-text: #555;
+      --color-dark: #222;
+      --color-light: #fafafa;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.15);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: "Open Sans", sans-serif;
+      color: var(--color-text);
+      background: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ========= HEADER ========= */
+    .header {
+      width: 100%;
+      padding: 15px 5%;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo img {
+      height: 40px;
+      width: auto;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: var(--transition);
+      font-size: 15px;
+    }
+
+    nav ul a:hover {
+      color: var(--color-primary);
+    }
+
+    /* ========= MENU MOBILE ========= */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 28px;
+      color: var(--color-dark);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .menu-toggle:hover {
+      color: var(--color-primary);
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        flex-direction: column;
+        background: #fff;
+        width: 80vw;
+        height: calc(100vh - 70px);
+        padding: 20px;
+        gap: 0;
+        overflow-y: auto;
+        transition: right 0.3s ease;
+        box-shadow: -3px 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      nav ul.show {
+        right: 0;
+      }
+
+      nav ul li {
+        width: 100%;
+        border-bottom: 1px solid #eee;
+      }
+
+      nav ul a {
+        display: block;
+        padding: 14px 10px;
+        font-size: 16px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .mega-menu {
+        position: static;
+        width: 100%;
+        border: none;
+        box-shadow: none;
+        display: none;
+        background: var(--color-light);
+        padding: 10px;
+      }
+
+      nav ul li.open .mega-menu {
+        display: grid;
+      }
+    }
+
+    /* ========= HERO ========= */
+.hero {
+  width: 100%;
+  height: 60vh;
+  min-height: 300px; /* Altura mínima para telas pequenas */
+  max-height: 800px; /* Altura máxima para telas grandes */
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.8s ease-in-out;
+}
+
+.hero img.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Dots de navegação */
+.dots {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+
+.dots .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dots .dot.active {
+  background: #fff;
+  transform: scale(1.2);
+}
+
+/* ========= MEDIA QUERIES ========= */
+
+/* Tablets grandes e desktops pequenos */
+@media (max-width: 1024px) {
+  .hero {
+    height: 50vh;
+    min-height: 280px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .hero {
+    height: 45vh;
+    min-height: 250px;
+  }
+  
+  .dots {
+    bottom: 15px;
+    gap: 8px;
+  }
+  
+  .dots .dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+  .hero {
+    height: 40vh;
+    min-height: 220px;
+    max-height: 400px;
+  }
+  
+  .hero img {
+    object-position: center center; /* Centraliza melhor em mobile */
+  }
+  
+  .dots {
+    bottom: 10px;
+    gap: 6px;
+  }
+  
+  .dots .dot {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+/* Smartphones muito pequenos */
+@media (max-width: 360px) {
+  .hero {
+    height: 35vh;
+    min-height: 200px;
+  }
+}
+
+/* Orientação landscape em mobile */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero {
+    height: 80vh;
+    min-height: 250px;
+  }
+}
+    /* ========= CARDS ========= */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 5%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 10px;
+      color: var(--color-dark);
+    }
+
+    .divider {
+      width: 50px;
+      height: 4px;
+      background: var(--color-primary);
+      margin-bottom: 12px;
+      border-radius: 2px;
+    }
+
+    /* ========= REDES SOCIAIS ========= */
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 40px 0;
+      padding: 0 5%;
+    }
+
+    .social-icons a {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #777;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .social-icons a:hover {
+      background: var(--color-primary);
+      color: #fff;
+      border-color: var(--color-primary);
+    }
+
+    /* ========= FOOTER ========= */
+    footer {
+      background: var(--color-light);
+      border-top: 1px solid #ddd;
+      padding: 40px 5% 20px;
+      font-size: 14px;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-column h4 {
+      color: var(--color-primary);
+      margin-bottom: 12px;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column ul li {
+      margin-bottom: 8px;
+    }
+
+    .footer-column ul li a {
+      color: #666;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-column ul li a:hover {
+      color: var(--color-primary);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid #ddd;
+    }
+
+    /* ========= BOTÃO TOPO ========= */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+      z-index: 1000;
+    }
+
+    #scrollTopBtn:hover {
+      background: var(--color-secondary);
+      transform: scale(1.1);
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        height: 45vh;
+      }
+      .card img {
+        height: 180px;
+      }
+      .social-icons a {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <img src="kit.png" alt="Fast Eat Logo" />
+    </div>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir Menu">☰</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="Home.html">HOME</a></li>
+       
+        <li><a href="Sobre.html">SOBRE NÓS</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="hero">
+  <img src="captura1.jpg" alt="Promoção 1" class="active" />
+  <img src="captura2.jpg" alt="Promoção 2" />
+  <img src="captura3.jpg" alt="Promoção 3" />
+  <img src="captura4.jpg" alt="Promoção 4" />
+  <img src="captura5.jpg" alt="Promoção 5" />
+  <div class="dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+</div>
+
+  <div class="container">
+    <div class="card">
+      <img src="img5.jpg" alt="Melhores Fast Food" />
+      <div class="card-content">
+        <h3>Os melhores Fast Food</h3>
+        <div class="divider"></div>
+        <p>Escolha o melhor hambúrguer com os melhores sabores e proteínas.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="captura2.jpg" alt="Hambúrguer Combo" />
+      <div class="card-content">
+        <h3>Conheça o hambúrguer combo</h3>
+        <div class="divider"></div>
+        <p>Com carne vermelha e ovos estrelados, para um bom ganho de massa muscular.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="ban1.jpg" alt="Promoção Sandes" />
+      <div class="card-content">
+        <h3>Promoção</h3>
+        <div class="divider"></div>
+        <p>As nossas sandes mistas estão agora em promoção, compre 1 leve 2.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="social-icons">
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#" aria-label="SoundCloud"><i class="fab fa-soundcloud"></i></a>
+  </div>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-column">
+        <h4>Com todos os molhos</h4>
+        <ul>
+          <li><a href="#">A sabor a ketchup</a></li>
+          <li><a href="#">Maionese a morango</a></li>
+          <li><a href="#">Gosto a picanha</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Hambúrguer no prato</h4>
+        <ul>
+          <li><a href="#">Com mix de batatas</a></li>
+          <li><a href="#">Com mix de carnes</a></li>
+          <li><a href="#">Com mix de molhos</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Sobre Nós</h4>
+        <ul>
+          <li><a href="#">Quem Somos</a></li>
+          <li><a href="#">Carreiras</a></li>
+          <li><a href="#">Notícias</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h4>Ajuda</h4>
+        <ul>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Contactos</a></li>
+          <li><a href="#">Área de Cliente</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Fast Eat. Todos os direitos reservados. by real_delmiro444</p>
+    </div>
+  </footer>
+
+  <button id="scrollTopBtn" aria-label="Voltar ao topo"><i class="fas fa-arrow-up"></i></button>
+
+  <script>
+    // SLIDER AUTOMÁTICO
+    const slides = document.querySelectorAll(".hero img");
+    const dotsContainer = document.querySelector(".dots");
+    let index = 0;
+    let intervalId;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement("div");
+      dot.classList.add("dot");
+      if (i === 0) dot.classList.add("active");
+      dot.addEventListener("click", () => {
+        clearInterval(intervalId);
+        showSlide(i);
+        startAutoSlide();
+      });
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = document.querySelectorAll(".dot");
+
+    function showSlide(i) {
+      slides.forEach(s => s.classList.remove("active"));
+      dots.forEach(d => d.classList.remove("active"));
+      slides[i].classList.add("active");
+      dots[i].classList.add("active");
+      index = i;
+    }
+
+    function nextSlide() {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }
+
+    function startAutoSlide() {
+      intervalId = setInterval(nextSlide, 4000);
+    }
+
+    startAutoSlide();
+
+    // MENU MOBILE
+    const menuToggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("menu");
+    menuToggle.addEventListener("click", () => {
+      menu.classList.toggle("show");
+    });
+
+    const menuLinks = document.querySelectorAll("#menu > li > a");
+    menuLinks.forEach(link => {
+      link.addEventListener("click", e => {
+        const parent = link.parentElement;
+        const submenu = parent.querySelector(".mega-menu");
+        if (window.innerWidth <= 768 && submenu) {
+          e.preventDefault();
+          parent.classList.toggle("open");
+        }
+      });
+    });
+    </script>
+    
+ <script>
+   // BOTÃO VOLTAR AO TOPO
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    window.addEventListener("scroll", () => {
+      scrollTopBtn.style.display = window.scrollY > 200 ? "flex" : "none";
+    });
+    scrollTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+ </script>
+   
+  
+</body>
+</html>

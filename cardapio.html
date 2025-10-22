@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cardápio do Dia - Fast Food Top</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, rgba(0, 58, 140, 0.85), rgba(246, 135, 4, 0.85)),
+                  url('captura5.jpg') no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      padding: 20px;
+      color: white;
+    }
+
+    /* Botão Voltar */
+    .back-btn {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      background: linear-gradient(135deg, #f68704, #f66e13);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px rgba(246, 135, 4, 0.4);
+      transition: all 0.3s ease;
+      font-size: 14px;
+      z-index: 2000;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(246, 135, 4, 0.6);
+    }
+
+    .back-btn i {
+      font-size: 16px;
+    }
+
+    /* Container Principal */
+    .cardapio-container {
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      max-width: 1000px;
+      margin: 60px auto 40px;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 30px;
+      border-bottom: 2px solid rgba(242, 215, 78, 0.3);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #f2d74e, #f68704);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .established {
+      font-style: italic;
+      color: #ccc;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+    }
+
+    /* Seções */
+    section {
+      margin-bottom: 50px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: #f2d74e;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid rgba(246, 135, 4, 0.5);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Imagens dos produtos */
+    .product-image {
+      display: block;
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      margin: 25px auto;
+      border-radius: 50%;
+      border: 4px solid rgba(246, 135, 4, 0.6);
+      box-shadow: 0 8px 25px rgba(246, 135, 4, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .product-image:hover {
+      transform: scale(1.05);
+    }
+
+    /* Grid de items */
+    .menu-grid {
+      display: grid;
+      gap: 15px;
+    }
+
+    article {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 18px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    article:hover {
+      background: rgba(246, 135, 4, 0.15);
+      transform: translateX(5px);
+      border-color: rgba(246, 135, 4, 0.4);
+    }
+
+    article p {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      flex: 1;
+    }
+
+    .preco {
+      color: #f2d74e;
+      font-weight: bold;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      white-space: nowrap;
+      margin-left: 15px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding-top: 30px;
+      border-top: 2px solid rgba(242, 215, 78, 0.3);
+      color: #ccc;
+    }
+
+    footer a {
+      color: #f2d74e;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    footer a:hover {
+      color: #f68704;
+      text-decoration: underline;
+    }
+
+    footer p {
+      margin: 10px 0;
+      font-size: clamp(0.9rem, 2vw, 1rem);
+    }
+
+    hr {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(242, 215, 78, 0.5), transparent);
+      margin: 30px 0;
+    }
+
+    /* Responsividade Tablet */
+    @media (max-width: 768px) {
+      .cardapio-container {
+        padding: 30px 25px;
+        margin: 80px auto 30px;
+      }
+
+      .back-btn {
+        padding: 10px 16px;
+        font-size: 13px;
+      }
+
+      .back-btn span {
+        display: none;
+      }
+
+      section {
+        margin-bottom: 40px;
+      }
+
+      .product-image {
+        max-width: 200px;
+      }
+    }
+
+    /* Responsividade Mobile */
+    @media (max-width: 480px) {
+      body {
+        padding: 10px;
+      }
+
+      .cardapio-container {
+        padding: 25px 20px;
+        border-radius: 15px;
+        margin: 70px auto 20px;
+      }
+
+      .back-btn {
+        top: 10px;
+        left: 10px;
+        padding: 10px 14px;
+      }
+
+      .header {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+      }
+
+      article {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 15px;
+      }
+
+      .preco {
+        margin-left: 0;
+        align-self: flex-end;
+      }
+
+      .product-image {
+        max-width: 180px;
+        margin: 20px auto;
+      }
+
+      section {
+        margin-bottom: 35px;
+      }
+
+      footer {
+        margin-top: 40px;
+        padding-top: 25px;
+      }
+    }
+
+    /* Responsividade Extra Small */
+    @media (max-width: 360px) {
+      .cardapio-container {
+        padding: 20px 15px;
+      }
+
+      article {
+        padding: 12px;
+      }
+
+      .product-image {
+        max-width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="Home.html" class="back-btn" title="Voltar para o início" aria-label="Voltar para a página inicial">
+    <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+    <span>Voltar para Home</span>
+  </a>
+
+  <div class="cardapio-container">
+    <main>
+      <div class="header">
+        <h1>🍽️ Fast Food Top</h1>
+        <p class="established">Desde 2020</p>
+      </div>
+
+      <section>
+        <h2>🍔 Hambúrguer</h2>
+        <img src="kit.png" alt="Hambúrguer delicioso" class="product-image">
+        <div class="menu-grid">
+          <article>
+            <p>Hambúrguer normal</p>
+            <p class="preco">3.000,00 kz</p>
+          </article>
+          <article>
+            <p>Hambúrguer com todos molhos +</p>
+            <p class="preco">4.000,00 kz</p>
+          </article>
+          <article>
+            <p>Hambúrguer com mix de molhos</p>
+            <p class="preco">5.000,00 kz</p>
+          </article>
+          <article>
+            <p>Hambúrguer com molho francês</p>
+            <p class="preco">3.500,00 kz</p>
+          </article>
+          <article>
+            <p>Hambúrguer + combo</p>
+            <p class="preco">12.000,00 kz</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>🌭 Cachorro Quente</h2>
+        <img src="cachorro.png" alt="Cachorro quente saboroso" class="product-image">
+        <div class="menu-grid">
+          <article>
+            <p>Cachorro normal</p>
+            <p class="preco">2.000,00 kz</p>
+          </article>
+          <article>
+            <p>Cachorro com todos molhos +</p>
+            <p class="preco">5.000,00 kz</p>
+          </article>
+          <article>
+            <p>Cachorro com mix de molhos</p>
+            <p class="preco">3.000,00 kz</p>
+          </article>
+          <article>
+            <p>Cachorro com molho francês</p>
+            <p class="preco">2.500,00 kz</p>
+          </article>
+          <article>
+            <p>Cachorro + combo</p>
+            <p class="preco">8.000,00 kz</p>
+          </article>
+        </div>
+      </section>
+      
+      <section>
+        <h2>🥤 Bebidas</h2>
+        <div class="menu-grid">
+          <article>
+            <p>Sumo natural normal</p>
+            <p class="preco">250,00 kz</p>
+          </article>
+          <article>
+            <p>Sumo natural com mix de frutas</p>
+            <p class="preco">300,00 kz</p>
+          </article>
+          <article>
+            <p>Sumol</p>
+            <p class="preco">700,00 kz</p>
+          </article>
+          <article>
+            <p>Coca-cola</p>
+            <p class="preco">700,00 kz</p>
+          </article>
+          <article>
+            <p>Fanta</p>
+            <p class="preco">700,00 kz</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>🍨 Sobremesas</h2>
+        <div class="menu-grid">
+          <article>
+            <p>Batidos de leite e ovos</p>
+            <p class="preco">1.000,00 kz</p>
+          </article>
+          <article>
+            <p>Batido de 8 frutas</p>
+            <p class="preco">1.500,00 kz</p>
+          </article>
+          <article>
+            <p>Batidos de morango e abacate</p>
+            <p class="preco">500,00 kz</p>
+          </article>
+        </div>
+      </section>
+
+      <hr>
+
+      <footer>
+        <p><a href="https://www.freecodecamp.org" target="_blank">Visite nosso portfólio</a></p>
+        <p>📍 Rua do mercado do Luanda Sul</p>
+        <p style="margin-top: 20px; font-size: 0.85em; opacity: 0.7;">© 2025 Fast Food Top. Todos os direitos reservados.</p>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
